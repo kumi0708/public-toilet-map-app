@@ -1,0 +1,218 @@
+{
+  "0": [
+    "目黒区",
+    "t131105d0000000167",
+    "https://data.bodik.jp/dataset/73861054-d37f-4d84-a7ac-7d1010aae790/resource/79060cab-e0e4-468b-bac6-b82d4610df47/download/131105_public_toilet_20210401.csv",
+    "CC-BY-4.0"
+  ],
+  "1": [
+    "東大和市",
+    "t132209d0000000009",
+    "https://www.opendata.metro.tokyo.lg.jp/higashiyamato/ods/132209_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "2": [
+    "青梅市",
+    "t132055d0000000031",
+    "https://www.opendata.metro.tokyo.lg.jp/ome/ods/132055_public_toilet.xlsx",
+    "CC-BY-4.0"
+  ],
+  "3": [
+    "板橋区",
+    "t131199d0000000005",
+    "https://www.opendata.metro.tokyo.lg.jp/itabashi/131199_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "4": [
+    "中央区",
+    "t131024d0000000036",
+    "https://www.city.chuo.lg.jp/documents/984/kousyuutoilet.csv",
+    "CC-BY-4.0"
+  ],
+  "5": [
+    "小平市",
+    "t132110d0000000006",
+    "https://www.opendata.metro.tokyo.lg.jp/kodaira/132110_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "6": [
+    "狛江市",
+    "t132195d0000000388",
+    "https://www.opendata.metro.tokyo.lg.jp/komae/132195_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "8": [
+    "千代田区",
+    "t131016d0000000005",
+    "https://www.opendata.metro.tokyo.lg.jp/chiyoda/131016_13public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "9": [
+    "東久留米市",
+    "t132225d0000000005",
+    "https://www.opendata.metro.tokyo.lg.jp/higashikurume/132225_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "10": [
+    "中野区",
+    "t131148d0000000150",
+    "https://www2.wagmap.jp/nakanodatamap/nakanodatamap/opendatafile/map_50/CSV/opendata_550070.csv",
+    "CC-BY-4.0"
+  ],
+  "11": [
+    "国立市",
+    "t132152d0000000015",
+    "https://www.opendata.metro.tokyo.lg.jp/kunitachi/132152_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "12": [
+    "葛飾区",
+    "t131229d0000000009",
+    "https://www.opendata.metro.tokyo.lg.jp/katsushika/131229_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "13": [
+    "清瀬市",
+    "t132217d0000000005",
+    "https://www.city.kiyose.lg.jp/_res/projects/default_project/_page_/001/001/604/132217_kiyoseshi_toilet1.csv",
+    "CC-BY-4.0"
+  ],
+  "14": [
+    "墨田区",
+    "t131075d0000000137",
+    "https://www.opendata.metro.tokyo.lg.jp/sumida/131075_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "15": [
+    "国分寺市",
+    "t132144d3100000010",
+    "https://www.opendata.metro.tokyo.lg.jp/kokubunji/132144_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "16": [
+    "江戸川区",
+    "t131237d0000000257",
+    "https://www.opendata.metro.tokyo.lg.jp/edogawa/131237_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "17": [
+    "小金井市",
+    "t132101d0000000030",
+    "https://www.opendata.metro.tokyo.lg.jp/koganei/13_publictoilet.csv",
+    "CC-BY-4.0"
+  ],
+  "18": [
+    "江東区",
+    "t131083d0000000019",
+    "https://www.opendata.metro.tokyo.lg.jp/koto/131083_013_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "19": [
+    "西東京市",
+    "t132292d3000000007",
+    "https://www.opendata.metro.tokyo.lg.jp/nishitokyo/132292_public_toilet.xlsx",
+    "CC-BY-4.0"
+  ],
+  "20": [
+    "武蔵野市",
+    "t132039d0000000005",
+    "https://www.opendata.metro.tokyo.lg.jp/musashino/132039_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "21": [
+    "荒川区",
+    "t131181d0000000012",
+    "https://www.city.arakawa.tokyo.jp/documents/23112/131181_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "22": [
+    "日野市",
+    "t132128d3000000011",
+    "https://www.city.hino.lg.jp/_res/projects/default_project/_page_/001/026/908/132128_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "23": [
+    "杉並区",
+    "t131156d0000000206",
+    "https://www.city.suginami.tokyo.jp/documents/1609/131156_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "24": [
+    "豊島区",
+    "t131164d0000000009",
+    "https://www.opendata.metro.tokyo.lg.jp/toyoshima/R4_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "25": [
+    "調布市",
+    "t132080d3100001967",
+    "https://www.city.chofu.lg.jp/documents/13850/132080_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "26": [
+    "東村山市",
+    "t132136d3100000016",
+    "https://www.opendata.metro.tokyo.lg.jp/higashimurayama/20240619_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "27": [
+    "新宿区",
+    "t131041d0000000123",
+    "https://www.city.shinjuku.lg.jp/content/000399974.csv",
+    "CC-BY-4.0"
+  ],
+  "30": [
+    "台東区",
+    "t131067d0000000249",
+    "https://www.city.taito.lg.jp/kusei/online/opendata/seikatu/shisethutizujouhou.files/20250314_koshu_koen_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "33": [
+    "練馬区",
+    "t131202d0000000132",
+    "https://www.city.nerima.tokyo.jp/kusei/tokei/opendata/opendatasite/matidukuri/public_toilet.files/131202_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "34": [
+    "あきる野市",
+    "t132284d3100000012",
+    "https://www.city.akiruno.tokyo.jp/cmsfiles/contents/0000015/15465/132284_tourist-toilets_2022.csv",
+    "CC-BY-4.0"
+  ],
+  "35": [
+    "町田市",
+    "t132098d0000000023",
+    "https://www.city.machida.tokyo.jp/shisei/opendata/chizujoho/koukyoutoire.files/132098_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "36": [
+    "八王子市",
+    "t132012d0000000098",
+    "https://www.city.hachioji.tokyo.jp/shisei/001/006/001/002/p037425_d/fil/public_toilet.xlsx",
+    "CC-BY-4.0"
+  ],
+  "40": [
+    "多摩市",
+    "t132241d0000000048",
+    "https://www.city.tama.lg.jp/_res/projects/default_project/_page_/001/006/788/132241_public_toilet.csv",
+    "CC-BY-4.0"
+  ],
+  "83": [
+    "東京都福祉局",
+    "t000054d0000000342",
+    "https://www.opendata.metro.tokyo.lg.jp/fukushi/R07/01/3_koukyoshisetsu_barieer_free_wc.csv",
+    "CC-BY-4.0"
+  ],
+  "84": [
+    "東京都福祉局",
+    "t000054d0000000342",
+    "https://www.opendata.metro.tokyo.lg.jp/fukushi/R07/01/4_tonaitetsudoueki_barrier-free-wc.csv",
+    "CC-BY-4.0"
+  ],
+  "90": [
+    "稲城市",
+    "t132250d0000000047",
+    "https://www.city.inagi.tokyo.jp/_res/projects/default_project/_page_/001/009/446/008_hyojun.xlsx",
+    "CC-BY-4.0"
+  ]
+}
