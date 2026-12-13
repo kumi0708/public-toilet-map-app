@@ -9,7 +9,7 @@ App Store Connect に入力する内容と、申請の手順をまとめます�
    - プラットフォーム：iOS
    - 名前：全国トイレマップ
    - プライマリ言語：日本語
-   - バンドルID：`io.github.kumi0708.publictoiletmap`（変える場合は `app.json` の `ios.bundleIdentifier` も合わせて変えます）
+   - バンドルID：`com.shiraiatu.publictoiletmap`（変える場合は `app.json` の `ios.bundleIdentifier` も合わせて変えます）
    - SKU：任意（例：public-toilet-map）
 3. このリポジトリの Settings → Pages で、公開元を main ブランチの `/docs` にします。プライバシーポリシーが https://kumi0708.github.io/public-toilet-map-app/privacy.html で公開されます。
 4. ビルドして App Store Connect にアップロードします。

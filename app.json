@@ -8,7 +8,7 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "io.github.kumi0708.publictoiletmap",
+      "bundleIdentifier": "com.shiraiatu.publictoiletmap",
       "config": {
         "usesNonExemptEncryption": false
       },
@@ -20,10 +20,11 @@
         "LSApplicationQueriesSchemes": [
           "maps"
         ]
-      }
+      },
+      "appleTeamId": "7F727685BQ"
     },
     "android": {
-      "package": "io.github.kumi0708.publictoiletmap",
+      "package": "com.shiraiatu.publictoiletmap",
       "adaptiveIcon": {
         "backgroundColor": "#2563EB",
         "foregroundImage": "./assets/android-icon-foreground.png",
