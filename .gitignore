@@ -39,3 +39,6 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# 審査用の画面収録（現在地が映るため公開しない）
+review-recording.mp4
