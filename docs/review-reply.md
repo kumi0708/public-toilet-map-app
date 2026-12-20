@@ -37,3 +37,25 @@ Not applicable. The app is not in a regulated industry. The bundled data is open
 
 7. In-App Purchase
 None. The app is free with no in-app purchases.
+
+---
+
+# App Review への返信（2回目：起動後のクラッシュ／Guideline 2.1）
+
+ビルド 1.0.0 (2) を選んで再提出するときに「App Reviewに返信」へ貼る英文です。
+
+---
+
+Hello, thank you for reporting the crash.
+
+We reproduced and fixed it. When the device's location was far outside Japan (for example, in the United States), tapping "いちばん近いトイレ" (nearest toilet) tried to show both the current location and the nearest toilet in Japan on the map. The resulting map region was larger than MapKit allows, so MapKit raised an exception and the app quit.
+
+In build 1.0.0 (2):
+- Every map movement is now clamped to a valid region before it is passed to MapKit.
+- When the nearest toilet is more than 50 km away, the app shows only the area around that toilet.
+
+We reproduced the crash with a release build in the iOS Simulator with the location set to Cupertino, CA, and confirmed that the fixed build no longer crashes there on both iPhone and iPad. The nearest-toilet flow in Tokyo, Japan, works as before.
+
+Please note that the app's toilet data covers Japan only, so outside Japan the nearest toilet will be in Japan.
+
+Thank you.
