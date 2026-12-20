@@ -21,7 +21,8 @@
           "maps"
         ]
       },
-      "appleTeamId": "7F727685BQ"
+      "appleTeamId": "7F727685BQ",
+      "buildNumber": "2"
     },
     "android": {
       "package": "com.shiraiatu.publictoiletmap",

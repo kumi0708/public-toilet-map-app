@@ -30,6 +30,22 @@ export function zoomOf(region: Region) {
   return Math.max(0, Math.min(20, Math.round(Math.log2(360 / region.longitudeDelta))));
 }
 
+// MapKit は範囲外の Region を渡すと例外でアプリが落ちるため、必ず有効な値に収める
+// （緯度 ±85°・経度 ±180°・幅は緯度 0〜180°／経度 0〜360°）
+export function safeRegion(r: Region): Region | null {
+  const vals = [r.latitude, r.longitude, r.latitudeDelta, r.longitudeDelta];
+  if (!vals.every((v) => Number.isFinite(v))) return null;
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+  let lon = ((((r.longitude + 180) % 360) + 360) % 360) - 180;
+  if (lon === -180) lon = 180;
+  return {
+    latitude: clamp(r.latitude, -85, 85),
+    longitude: lon,
+    latitudeDelta: clamp(r.latitudeDelta, 0.0005, 150),
+    longitudeDelta: clamp(r.longitudeDelta, 0.0005, 300),
+  };
+}
+
 export function bboxOf(region: Region, pad = 0.12): [number, number, number, number] {
   const w = region.longitudeDelta * (0.5 + pad);
   const h = region.latitudeDelta * (0.5 + pad);

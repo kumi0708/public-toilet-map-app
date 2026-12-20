@@ -27,6 +27,7 @@ import {
   distance,
   formatDistance,
   openWalkingRoute,
+  safeRegion,
   walkMinutes,
   zoomOf,
   type LatLng,
@@ -56,6 +57,11 @@ export default function App() {
 function Main() {
   const insets = useSafeAreaInsets();
   const mapRef = useRef<MapView>(null);
+  // 地図の移動は必ずここを通す（無効な範囲を渡すと MapKit が例外を出して落ちるため）
+  const moveTo = useCallback((r: Region) => {
+    const safe = safeRegion(r);
+    if (safe) mapRef.current?.animateToRegion(safe);
+  }, []);
   const [region, setRegion] = useState<Region>(JAPAN);
   const [userLoc, setUserLoc] = useState<LatLng | null>(null);
   const [locating, setLocating] = useState(false);
@@ -152,7 +158,7 @@ function Main() {
       d = Math.max(d, t.lon!);
     }
     if (!n) return false;
-    mapRef.current?.animateToRegion({
+    moveTo({
       latitude: (a + b) / 2,
       longitude: (c + d) / 2,
       latitudeDelta: Math.max(0.008, (b - a) * 1.6),
@@ -186,7 +192,7 @@ function Main() {
     setSelected(t);
     setListOpen(false);
     if (t.lat != null)
-      mapRef.current?.animateToRegion({
+      moveTo({
         latitude: t.lat,
         longitude: t.lon!,
         latitudeDelta: Math.min(region.latitudeDelta, 0.006),
@@ -216,7 +222,7 @@ function Main() {
     try {
       const p = await getLocation();
       if (p)
-        mapRef.current?.animateToRegion({ ...p, latitudeDelta: 0.012, longitudeDelta: 0.012 });
+        moveTo({ ...p, latitudeDelta: 0.012, longitudeDelta: 0.012 });
     } catch {
       flash('現在地を取得できませんでした。');
     } finally {
@@ -239,10 +245,15 @@ function Main() {
       if (!best) return flash('条件に合うトイレがありません。');
       setSelected(best);
       setListOpen(false);
+      // 現在地が遠い（海外など）ときはトイレの周辺だけを表示する
+      if (bestD > 50000) {
+        moveTo({ latitude: best.lat!, longitude: best.lon!, latitudeDelta: 0.01, longitudeDelta: 0.01 });
+        return;
+      }
       // 現在地と最寄りトイレが両方入る範囲（近すぎるときも街区が見える程度に）
       const dLat = Math.max(0.004, Math.abs(p.latitude - best.lat!) * 2.6);
       const dLon = Math.max(0.004, Math.abs(p.longitude - best.lon!) * 2.2);
-      mapRef.current?.animateToRegion({
+      moveTo({
         latitude: (p.latitude + best.lat!) / 2 - dLat * 0.12,
         longitude: (p.longitude + best.lon!) / 2,
         latitudeDelta: dLat,
@@ -293,7 +304,7 @@ function Main() {
                 onPress={() => {
                   const z = Math.min(index.getClusterExpansionZoom(p.cluster_id!), 18);
                   const delta = 360 / 2 ** z;
-                  mapRef.current?.animateToRegion({ latitude: lat, longitude: lon, latitudeDelta: delta, longitudeDelta: delta });
+                  moveTo({ latitude: lat, longitude: lon, latitudeDelta: delta, longitudeDelta: delta });
                 }}
               >
                 <View style={[s.cluster, { width: size, height: size, borderRadius: size / 2 }]}>
@@ -376,7 +387,8 @@ function Main() {
             </View>
             <Text style={s.meta}>
               {isFinite(selectedD)
-                ? `${userLoc ? '現在地' : '地図の中心'}から ${formatDistance(selectedD)}・徒歩約${walkMinutes(selectedD)}分`
+                ? `${userLoc ? '現在地' : '地図の中心'}から ${formatDistance(selectedD)}` +
+                  (selectedD <= 50000 ? `・徒歩約${walkMinutes(selectedD)}分` : '')
                 : '座標なし'}
             </Text>
             <Text style={s.meta}>
