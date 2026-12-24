@@ -32,6 +32,8 @@ import {
   zoomOf,
   type LatLng,
 } from './src/geo';
+import { ADS_ENABLED, BannerBar, showAdPrivacyOptions, useAds } from './src/ads';
+import { usePurchases } from './src/purchases';
 
 const BLUE = '#2563eb';
 const INK = '#1f2937';
@@ -80,6 +82,11 @@ function Main() {
   const [picker, setPicker] = useState<Picker>(null);
   const [about, setAbout] = useState(false);
   const [notice, setNotice] = useState('');
+  const { adsRemoved, price, busy, buy, restore } = usePurchases(ADS_ENABLED);
+  const ads = useAds(adsRemoved === false);
+  const [bannerShown, setBannerShown] = useState(false);
+  // バナーが出ている間は、ホームバーの余白をバナー側で取る
+  const bottomInset = bannerShown ? 0 : insets.bottom;
 
   // 地図の準備完了が来なくても起動画面を閉じる
   useEffect(() => {
@@ -275,6 +282,7 @@ function Main() {
   return (
     <View style={s.root}>
       <StatusBar style="dark" />
+      <View style={s.main}>
       <MapView
         ref={mapRef}
         style={StyleSheet.absoluteFill}
@@ -327,6 +335,11 @@ function Main() {
           <View style={s.titleRow}>
             <Icon name="human-male-female" size={22} color={BLUE} />
             <Text style={s.title}>全国トイレマップ</Text>
+            {ADS_ENABLED && adsRemoved === false && (
+              <Pressable style={s.removeAds} onPress={() => setAbout(true)} hitSlop={8} accessibilityRole="button">
+                <Text style={s.removeAdsText}>広告を消す</Text>
+              </Pressable>
+            )}
             <Pressable onPress={() => setAbout(true)} hitSlop={10} accessibilityLabel="出典・利用上の注意">
               <Icon name="information-outline" size={22} color={SUB} />
             </Pressable>
@@ -367,14 +380,14 @@ function Main() {
 
       {/* 右側の地図操作ボタン */}
       {!listOpen && (
-        <View style={[s.fabs, { bottom: insets.bottom + (selected ? 330 : 150) }]}>
+        <View style={[s.fabs, { bottom: bottomInset + (selected ? 330 : 150) }]}>
           <Fab icon="fit-to-screen-outline" label="全体を表示" onPress={fitAll} />
           <Fab icon="crosshairs-gps" label="現在地" onPress={locate} />
         </View>
       )}
 
       {/* 下部：選択中の施設／いちばん近いトイレ／一覧 */}
-      <View style={[s.bottom, { paddingBottom: insets.bottom + 8 }]}>
+      <View style={[s.bottom, { paddingBottom: bottomInset + 8 }]}>
         {selected && !listOpen ? (
           <View style={s.sheet}>
             <View style={s.detailHead}>
@@ -466,6 +479,10 @@ function Main() {
         </View>
       </View>
 
+      </View>
+
+      {ads.ready && adsRemoved === false && <BannerBar bottomInset={insets.bottom} onVisible={setBannerShown} />}
+
       {/* 都道府県・市区町村・出典の選択 */}
       <Modal visible={!!picker} animationType="slide" transparent onRequestClose={() => setPicker(null)}>
         <Pressable style={s.backdrop} onPress={() => setPicker(null)} />
@@ -504,13 +521,37 @@ function Main() {
               <Icon name="close" size={24} color={SUB} />
             </Pressable>
           </View>
+          {ADS_ENABLED && (
+            <View style={s.adBox}>
+              <Text style={s.adTitle}>広告</Text>
+              {adsRemoved ? (
+                <Text style={s.adDone}>広告は表示されません（購入済み）</Text>
+              ) : (
+                <Pressable style={[s.primary, busy && s.disabled]} onPress={buy} disabled={busy} accessibilityRole="button">
+                  {busy && <ActivityIndicator color="white" />}
+                  <Text style={s.primaryText}>{price ? `広告を消す　${price}` : '広告を消す'}</Text>
+                </Pressable>
+              )}
+              <Pressable onPress={restore} disabled={busy} hitSlop={6} accessibilityRole="button">
+                <Text style={[s.adLink, busy && s.disabled]}>購入を復元</Text>
+              </Pressable>
+              <Text style={s.adNote}>
+                1回の購入で、広告がずっと表示されなくなります。機種変更やアプリを入れ直したときは「購入を復元」を押してください。
+              </Text>
+              {ads.privacyOptions && !adsRemoved && (
+                <Pressable onPress={showAdPrivacyOptions} hitSlop={6} accessibilityRole="button">
+                  <Text style={s.adLink}>広告のプライバシー設定</Text>
+                </Pressable>
+              )}
+            </View>
+          )}
           <Text style={s.p}>
             全国の OpenStreetMap と東京都内の公開情報を加工して掲載しています。データはアプリに内蔵しているため、電波が弱い場所でも一覧を見られます。件数はデータのレコード数で、複数フロアや出典間で同じ施設が重複することがあります。座標がない施設は一覧にのみ掲載します。
           </Text>
           <Text style={s.p}>
             駅改札内、利用者専用、営業時間制限、有料の施設も含みます。設備の表示がない場合は未確認を含みます。利用可否や料金は現地でご確認ください。名称が未登録の場合は「公衆トイレ」と表示します。
           </Text>
-          <Text style={s.p}>位置情報は距離の計算にのみ使い、外部へ送信しません。地図は端末標準の地図（iOS: Appleマップ、Android: Googleマップ）を使用しています。</Text>
+          <Text style={s.p}>位置情報は距離の計算にのみ使い、外部へ送信しません（広告にも使いません）。地図は端末標準の地図（iOS: Appleマップ、Android: Googleマップ）を使用しています。</Text>
           <Text style={s.h}>全国データ</Text>
           <Link url="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors（ODbL 1.0）</Link>
           <Link url="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2025.html">
@@ -601,6 +642,15 @@ const shadow = {
 
 const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#eef2f7' },
+  main: { flex: 1 },
+  removeAds: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: '#eff6ff' },
+  removeAdsText: { fontSize: 12, fontWeight: '700', color: BLUE },
+  adBox: { marginTop: 10, padding: 14, gap: 10, borderRadius: 14, backgroundColor: '#f8fafc' },
+  adTitle: { fontSize: 15, fontWeight: '800', color: INK },
+  adDone: { fontSize: 14, fontWeight: '700', color: '#047857' },
+  adLink: { fontSize: 14, fontWeight: '600', color: BLUE, textAlign: 'center' },
+  adNote: { fontSize: 12, lineHeight: 18, color: SUB },
+  disabled: { opacity: 0.5 },
   top: { position: 'absolute', top: 0, left: 0, right: 0 },
   card: { margin: 10, marginBottom: 0, padding: 10, borderRadius: 16, backgroundColor: 'white', ...shadow },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 8 },

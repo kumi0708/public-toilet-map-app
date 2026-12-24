@@ -2,7 +2,7 @@
   "expo": {
     "name": "全国トイレマップ",
     "slug": "public-toilet-map",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -22,7 +22,7 @@
         ]
       },
       "appleTeamId": "7F727685BQ",
-      "buildNumber": "2"
+      "buildNumber": "3"
     },
     "android": {
       "package": "com.shiraiatu.publictoiletmap",

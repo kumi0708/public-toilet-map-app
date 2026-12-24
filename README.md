@@ -18,6 +18,16 @@
 - 地図上のピンはクラスタ表示
 - データはアプリに内蔵しています。電波が弱い場所でも一覧を見られます
 - 位置情報を許可しない場合は、地図の中心からの距離で表示します
+- 画面の下にバナー広告（AdMob）。「広告を消す」を1回購入すると、ずっと表示されません
+
+## 広告とアプリ内課金
+
+- `admob.json`：AdMob のアプリ ID と広告ユニット ID。空のままのリリースビルドでは、広告も「広告を消す」も出ません
+- `src/ads.tsx`：同意の確認、トラッキングの許可、バナー。開発ビルドでは Google のテスト広告を使います
+- `src/purchases.ts`：買い切りの購入と復元（製品 ID は `com.shiraiatu.publictoiletmap.removeads`）
+- `plugins/withAdsLocationOff.js`：広告 SDK が位置情報を自動で集めるのを止めます
+
+公開前に必要な登録は [docs/app-store.md](docs/app-store.md) にまとめています。
 
 ## 収録データ
 
