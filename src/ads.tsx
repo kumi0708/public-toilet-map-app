@@ -16,7 +16,7 @@ import admob from '../admob.json';
 // EXPO_PUBLIC_ADS_TEST=1 を付けると、リリースビルドでもテスト用になる（動作確認用）
 const useTestAds = __DEV__ || process.env.EXPO_PUBLIC_ADS_TEST === '1';
 const ids = Platform.OS === 'ios' ? admob.ios : admob.android;
-const bannerUnitId = useTestAds ? TestIds.BANNER : ids.banner;
+const bannerUnitId = useTestAds ? TestIds.ADAPTIVE_BANNER : ids.banner;
 
 /** 広告の ID が設定されているか。未設定のリリースビルドでは、広告も「広告を消す」も出さない */
 export const ADS_ENABLED = useTestAds || (!!ids.appId && !!ids.banner);
@@ -93,7 +93,8 @@ export function BannerBar({ bottomInset, onVisible }: { bottomInset: number; onV
       <BannerAd
         key={attempt}
         unitId={bannerUnitId}
-        size={BannerAdSize.BANNER}
+        // 画面の横幅いっぱいに広がるサイズ。非推奨だが、後継の LARGE は高さが増えて地図が狭くなるので使わない
+        size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
         onAdLoaded={() => setLoaded(true)}
         onAdFailedToLoad={() => {
           setLoaded(false);
